@@ -163,8 +163,12 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none relative -mb-[0.2em] select-none overflow-hidden text-center"
       >
-        <span className="font-display block bg-gradient-to-b from-white/[0.12] to-transparent bg-clip-text text-[clamp(3.5rem,14.5vw,14rem)] leading-none font-bold tracking-tighter whitespace-nowrap text-transparent">
-          WsCube CRM
+        {/* Size scales with the name length so any brand name fits on one line. */}
+        <span
+          className="font-display block bg-gradient-to-b from-white/[0.12] to-transparent bg-clip-text leading-none font-bold tracking-tighter whitespace-nowrap text-transparent"
+          style={{ fontSize: `clamp(2.5rem, ${(145 / Math.max(site.name.length, 6)).toFixed(2)}vw, 14rem)` }}
+        >
+          {site.name}
         </span>
       </div>
     </footer>

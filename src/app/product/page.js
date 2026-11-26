@@ -4,11 +4,12 @@ import { CapabilityMatrix } from '@/components/sections/product/CapabilityMatrix
 import { IntegrationsOrbit } from '@/components/sections/home/IntegrationsOrbit';
 import { FaqSection } from '@/components/sections/home/FaqSection';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { site } from '@/config/site';
 
 export const metadata = {
   title: 'Product',
   description:
-    'Explore every module of WsCube CRM: lead management, follow-ups, WhatsApp automation, cohorts, payments and EMI, onboarding and certificates, marketing attribution, reports, email and enterprise security.',
+    `Explore every module of ${site.name}: lead management, follow-ups, WhatsApp automation, cohorts, payments and EMI, onboarding and certificates, marketing attribution, reports, email and enterprise security.`,
   alternates: { canonical: '/product' },
 };
 

@@ -1,3 +1,4 @@
+import { site } from '@/config/site';
 // All marketing content for the product lives here (kept as plain data, icons referenced by name).
 
 export const stats = [
@@ -452,7 +453,7 @@ export const capabilityGroups = [
 
 export const faqs = [
   {
-    q: 'Who is WsCube CRM built for?',
+    q: `Who is ${site.name} built for?`,
     a: 'Education companies, training institutes and any admissions-led business that sells programs to learners. It handles the entire journey from first enquiry to certificate, including counselling teams across multiple centres.',
   },
   {

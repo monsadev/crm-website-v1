@@ -8,6 +8,7 @@ import { Icon } from '@/components/Icon';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { Section, SectionHeading } from '@/components/sections/SectionHeading';
 import { integrations } from '@/data/product';
+import { site } from '@/config/site';
 
 const rings = [
   { size: 'size-[48%]', items: [0, 1], duration: 30, reverse: false },
@@ -91,7 +92,7 @@ export function IntegrationsOrbit() {
           <div className="absolute top-1/2 left-1/2 flex size-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-[1.7rem] bg-white shadow-[0_30px_60px_-20px_rgba(25,76,255,0.55)] ring-1 ring-slate-200">
             <Image
               src="/images/logo-mark.svg"
-              alt="WsCube CRM"
+              alt={site.name}
               width={52}
               height={52}
               className="relative size-[52px]"

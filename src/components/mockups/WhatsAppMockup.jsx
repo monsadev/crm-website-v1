@@ -6,6 +6,7 @@ import { CheckCheck, Megaphone, Phone, Send, Users, Video } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Counter } from '@/components/motion/Counter';
 import { EASE, Float } from '@/components/mockups/kit';
+import { site } from '@/config/site';
 
 const stats = [
   { label: 'Sent', to: 2480, suffix: '', color: 'bg-slate-400', w: 100 },
@@ -32,7 +33,7 @@ export function WhatsAppMockup({ className }) {
               <img src="/images/logo-mark.svg" alt="" className="size-7" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] leading-tight font-semibold">WsCube CRM</p>
+              <p className="truncate text-[12px] leading-tight font-semibold">{site.name}</p>
               <p className="text-[9px] text-white/70">Business account</p>
             </div>
             <Video className="size-3.5" />

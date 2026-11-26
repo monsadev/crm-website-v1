@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
+import { site } from '@/config/site';
 
-export const alt = 'WsCube CRM, the admissions and revenue CRM for education businesses';
+export const alt = `${site.name}, the admissions and revenue CRM for education businesses`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -23,11 +24,11 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ width: 64, height: 64, borderRadius: 16, background: '#194cff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, fontWeight: 800 }}>
-            W
+            {site.brand.trim().charAt(0).toUpperCase()}
           </div>
           <div style={{ display: 'flex', fontSize: 34, fontWeight: 700 }}>
-            <span>WsCube</span>
-            <span style={{ color: '#7dd3fc', marginLeft: 10 }}>CRM</span>
+            <span>{site.brand}</span>
+            <span style={{ color: '#7dd3fc', marginLeft: 10 }}>{site.productWord}</span>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>

@@ -13,6 +13,7 @@ import { SplitHeading } from '@/components/motion/SplitHeading';
 import { TiltCard } from '@/components/motion/TiltCard';
 import { DashboardMockup } from '@/components/mockups/DashboardMockup';
 import { ProductTour } from '@/components/sections/home/ProductTour';
+import { site } from '@/config/site';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -78,9 +79,9 @@ export function Hero() {
   const contentOpacity = useTransform(outProgress, [0, 0.45], [1, 0]);
 
   return (
-    <section ref={sectionRef} onMouseMove={onMove} className="relative isolate overflow-hidden pt-32 pb-10 sm:pt-40">
+    <section ref={sectionRef} onMouseMove={onMove} className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28 xl:pb-32">
       {/* Backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
+      <div className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
         <div className="bg-grid mask-radial absolute inset-0 opacity-80" />
         <motion.div
           className="absolute top-0 left-0 size-[1200px] rounded-full"
@@ -131,7 +132,7 @@ export function Hero() {
 
         <Reveal delay={0.9} duration={0.9} className="mt-7 max-w-2xl">
           <p className="text-[clamp(1.05rem,1.5vw,1.22rem)] leading-relaxed text-slate-600">
-            WsCube CRM is the all-in-one admissions and revenue platform. Capture leads, automate WhatsApp, collect
+            {site.name} is the all-in-one admissions and revenue platform. Capture leads, automate WhatsApp, collect
             payments with EMI, run cohorts and issue certificates from one workspace.
           </p>
         </Reveal>
@@ -192,7 +193,7 @@ export function Hero() {
           </TiltCard>
 
           {/* Placed on the frame edges so they never cover the KPI cards */}
-          <FloatingCard className="absolute top-[42%] -left-10 z-20 hidden xl:block xl:-left-44" delay={1.9} from="left">
+          <FloatingCard className="absolute top-[42%] left-[max(-11rem,calc((100%_-_100vw)/2_+_1.25rem))] z-20 hidden xl:block" delay={1.9} from="left">
             <Toast
               icon={UserPlus}
               tone="bg-blue-100 text-brand"
@@ -202,7 +203,7 @@ export function Hero() {
           </FloatingCard>
 
           <FloatingCard
-            className="absolute top-[60%] -right-10 z-20 hidden xl:block xl:-right-48"
+            className="absolute top-[60%] right-[max(-12rem,calc((100%_-_100vw)/2_+_1.25rem))] z-20 hidden xl:block"
             delay={2.15}
             from="right"
             amplitude={7}
@@ -230,7 +231,7 @@ export function Hero() {
           </FloatingCard>
 
           <FloatingCard
-            className="absolute top-[24%] -right-8 z-20 hidden xl:block xl:-right-40"
+            className="absolute top-[24%] right-[max(-10rem,calc((100%_-_100vw)/2_+_1.25rem))] z-20 hidden xl:block"
             delay={2.65}
             from="right"
             amplitude={10}

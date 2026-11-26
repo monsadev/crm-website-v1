@@ -21,6 +21,7 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { SecurityMockup } from '@/components/mockups/SecurityMockup';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { Glow } from '@/components/motion/Glow';
+import { site } from '@/config/site';
 
 const stats = [
   { to: 3, suffix: '', label: 'Sign-in methods', sub: 'App, email or SMS' },
@@ -84,8 +85,24 @@ export function SecuritySection() {
   return (
     <section id="security" className="relative scroll-mt-24 overflow-hidden bg-ink py-24 text-white sm:py-32">
       <div className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0 opacity-50" />
-      <Glow color="brand" alpha={0.3} motion="drift" dur={16} dx={50} dy={40} className="top-[18%] -left-56 size-[46rem]" />
-      <Glow color="violet-dark" alpha={0.22} motion="drift" dur={18} dx={-50} dy={-30} className="-right-56 -bottom-20 size-[42rem]" />
+      <Glow
+        color="brand"
+        alpha={0.3}
+        motion="drift"
+        dur={16}
+        dx={50}
+        dy={40}
+        className="top-[18%] -left-56 size-[46rem]"
+      />
+      <Glow
+        color="violet-dark"
+        alpha={0.22}
+        motion="drift"
+        dur={18}
+        dx={-50}
+        dy={-30}
+        className="-right-56 -bottom-20 size-[42rem]"
+      />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
         {/* Intro + live mockup */}
@@ -96,7 +113,7 @@ export function SecuritySection() {
               align="left"
               eyebrow="Security and control"
               title="Enterprise grade {protection}, zero friction"
-              description="Learner records and revenue data deserve serious protection. Security sits in the foundation of WsCube CRM, and it stays out of your team's way."
+              description={`Learner records and revenue data deserve serious protection. Security sits in the foundation of ${site.name}, and it stays out of your team's way.`}
             />
 
             <Stagger

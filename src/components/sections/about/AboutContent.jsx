@@ -15,6 +15,7 @@ import { Section, SectionHeading } from '@/components/sections/SectionHeading';
 import { DashboardMockup } from '@/components/mockups/DashboardMockup';
 import { PipelineMockup } from '@/components/mockups/PipelineMockup';
 import { modules, timeline, values } from '@/data/product';
+import { site } from '@/config/site';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -102,7 +103,7 @@ export function AboutContent() {
       <PageHero
         eyebrow="About us"
         title="Built by educators, for the people who {grow} education"
-        description="WsCube CRM is made by WsCube Tech. We run admissions ourselves, so we built the platform we always wanted: fast for counsellors, clear for managers and trustworthy for finance."
+        description={`${site.name} is made by ${site.brand}. We run admissions ourselves, so we built the platform we always wanted: fast for counsellors, clear for managers and trustworthy for finance.`}
       />
 
       {/* Collage */}
@@ -244,12 +245,12 @@ export function AboutContent() {
       <section className="px-5 pb-24 sm:px-8">
         <Reveal className="mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-[2rem] border border-slate-200 bg-white p-10 text-center shadow-sm sm:p-14">
           <SplitHeading
-            text="Backed by {WsCube Tech}"
+            text={`Backed by {${site.brand}}`}
             className="text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold text-ink-2"
           />
           <p className="max-w-2xl text-[16px] leading-relaxed text-slate-600">
-            WsCube Tech is an education company that trains learners online and across its centres. WsCube CRM grew out
-            of running that operation every day, and every module is tested on a real admissions floor before it ships.
+            {site.brand} is an education company that trains learners online and across its centres. {site.name} grew out of
+            running that operation every day, and every module is tested on a real admissions floor before it ships.
           </p>
         </Reveal>
       </section>

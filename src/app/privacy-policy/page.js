@@ -1,9 +1,10 @@
 import { LegalLayout } from '@/components/sections/legal/LegalLayout';
 import { legalUpdated, privacySections } from '@/data/legal';
+import { site } from '@/config/site';
 
 export const metadata = {
   title: 'Privacy Policy',
-  description: 'How WsCube CRM collects, uses and protects personal information.',
+  description: `How ${site.name} collects, uses and protects personal information.`,
   alternates: { canonical: '/privacy-policy' },
 };
 

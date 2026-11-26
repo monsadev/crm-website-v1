@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { Icon } from '@/components/Icon';
 import { Section, SectionHeading } from '@/components/sections/SectionHeading';
 import { journey } from '@/data/product';
+import { site } from '@/config/site';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -23,7 +24,7 @@ export function Journey() {
       <SectionHeading
         eyebrow="The learner journey"
         title="From first click to {certificate}, in one flow"
-        description="Most teams stitch together sheets, gateways and portals. WsCube CRM follows the learner end to end, so nothing is re-typed and nothing is lost."
+        description={`Most teams stitch together sheets, gateways and portals. ${site.name} follows the learner end to end, so nothing is re-typed and nothing is lost.`}
       />
 
       <div className="relative mt-20 grid gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-20">

@@ -8,6 +8,7 @@ import { Marquee } from '@/components/motion/Marquee';
 import { Icon } from '@/components/Icon';
 import { PageHero } from '@/components/sections/PageHero';
 import { modules } from '@/data/product';
+import { site } from '@/config/site';
 
 const perks = [
   { icon: Clock, title: '30 minutes', text: 'Focused on your workflow' },
@@ -20,7 +21,7 @@ export function BookDemoContent() {
     <>
       <PageHero
         eyebrow="Book a demo"
-        title="See WsCube CRM {in action}"
+        title={`See ${site.name} {in action}`}
         description="Tell us a little about your team and pick a time. We will tailor the walkthrough to the modules that matter to you."
       >
         <Stagger className="mx-auto mt-2 grid max-w-3xl gap-3 sm:grid-cols-3">

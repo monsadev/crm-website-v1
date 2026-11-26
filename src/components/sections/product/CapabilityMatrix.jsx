@@ -7,6 +7,7 @@ import { Check, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Section, SectionHeading } from '@/components/sections/SectionHeading';
 import { capabilityGroups } from '@/data/product';
+import { site } from '@/config/site';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -29,7 +30,7 @@ export function CapabilityMatrix() {
       <SectionHeading
         eyebrow={`${total} capabilities`}
         title="Every capability, {at a glance}"
-        description="Search or filter the full list of what WsCube CRM does today."
+        description={`Search or filter the full list of what ${site.name} does today.`}
       />
 
       <div className="mt-12 flex flex-col items-center gap-5">

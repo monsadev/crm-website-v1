@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { PageHero } from '@/components/sections/PageHero';
 import { modules } from '@/data/product';
+import { site } from '@/config/site';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -17,7 +18,7 @@ export function ProductHero() {
     <PageHero
       eyebrow="The product"
       title="Ten modules. {One} source of truth."
-      description="WsCube CRM covers the entire revenue journey of an education business. Explore each module below, or jump straight to the full capability list."
+      description={`${site.name} covers the entire revenue journey of an education business. Explore each module below, or jump straight to the full capability list.`}
     >
       <div className="flex flex-col items-center gap-10">
         <div className="flex flex-col items-center gap-3 sm:flex-row">

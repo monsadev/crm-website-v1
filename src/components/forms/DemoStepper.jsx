@@ -156,10 +156,13 @@ export function DemoStepper() {
           <p className="mt-2 font-display text-2xl font-semibold">30 minutes, tailored to you</p>
 
           <ol className="relative mt-8 hidden flex-col gap-1 lg:flex">
-            <span className="absolute top-5 bottom-5 left-5 w-px bg-white/10" />
+            {/* Track runs from the centre of the first circle (py-2.5 + half of size-10 = 30px)
+                to the centre of the last, so progress lands exactly on the current step. */}
+            <span className="absolute top-[30px] bottom-[30px] left-[19px] w-0.5 rounded-full bg-white/15" />
             <motion.span
-              className="absolute top-5 left-5 w-px origin-top bg-sky-300"
-              style={{ height: 'calc(100% - 2.5rem)' }}
+              className="absolute top-[30px] left-[19px] w-0.5 origin-top rounded-full bg-gradient-to-b from-sky-300 to-brand"
+              style={{ height: 'calc(100% - 60px)' }}
+              initial={false}
               animate={{ scaleY: progress / 100 }}
               transition={{ duration: 0.6, ease: EASE }}
             />
@@ -180,10 +183,11 @@ export function DemoStepper() {
                     <span
                       className={cn(
                         'relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500',
+                        // Solid fills so the progress line never shows through a circle.
                         on
                           ? 'border-brand bg-brand shadow-[0_0_0_6px_rgba(25,76,255,0.25)]'
                           : past
-                            ? 'border-sky-300/40 bg-sky-300/15 text-sky-300'
+                            ? 'border-sky-300/60 bg-[#0b2342] text-sky-300'
                             : 'border-white/15 bg-ink',
                       )}
                     >
@@ -232,7 +236,7 @@ export function DemoStepper() {
 
       {/* Panel */}
       <div className="relative flex min-h-[600px] flex-col p-6 sm:p-10">
-        <div className="relative flex-1 overflow-hidden">
+        <div className="relative -mx-3 -my-2 flex-1 overflow-hidden px-3 py-2">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={step}

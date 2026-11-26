@@ -1,5 +1,3 @@
-import { Inter, Instrument_Serif, Sora } from 'next/font/google';
-
 import './globals.css';
 import { site } from '@/config/site';
 import { Providers } from '@/components/motion/Providers';
@@ -7,15 +5,10 @@ import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap', weight: ['300', '400', '500', '600', '700', '800'] });
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-  weight: '400',
-  style: ['normal', 'italic'],
-});
+// Fonts are self-hosted in /public/fonts and declared in globals.css.
+// next/font/google was removed: Turbopack intermittently failed to resolve some
+// Google Fonts URLs ("Can't resolve '@vercel/turbopack-next/internal/font/google/font'").
+const preloadFonts = ['/fonts/inter-latin-wght-normal.woff2', '/fonts/sora-latin-wght-normal.woff2'];
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -53,7 +46,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} ${instrument.variable}`}>
+    <html lang="en">
+      <head>
+        {preloadFonts.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Providers>
           <ScrollProgress />

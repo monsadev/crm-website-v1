@@ -47,12 +47,28 @@ export function SplitHeading({
         {words.map((w, i) => (
           <span
             key={`${w.word}-${i}`}
-            className="inline-block overflow-hidden pt-[0.08em] pb-[0.18em] -mb-[0.18em] align-bottom"
+            className={cn(
+              'inline-block overflow-hidden pt-[0.08em] pb-[0.18em] -mb-[0.18em] align-bottom',
+              // Room for the italic overhang inside the reveal mask, given back with a
+              // negative margin so the following word or comma keeps its normal spacing.
+              // Serif italic descenders (g, y, p) drop lower and sweep left of Sora's, so the mask
+              // gets extra room below and on the left, cancelled by equal negative margins.
+              w.accent && 'pl-[0.14em] -ml-[0.14em] pr-[0.1em] -mr-[0.1em] pb-[0.42em] -mb-[0.42em]',
+            )}
           >
             <motion.span
               className={cn(
                 'inline-block will-change-transform',
-                w.accent && cn('font-serif font-normal italic tracking-normal', accentClassName),
+                // Instrument Serif has a much smaller x-height than Sora, so the accent is
+                // scaled up to read at the same visual size as the surrounding words.
+                w.accent &&
+                  cn(
+                    // The gradient is painted with background-clip: text, which only fills the
+                    // element box. Padding (cancelled by negative margin) grows that box so
+                    // descenders and the italic overhang are fully coloured instead of cut off.
+                    'font-serif text-[1.16em] leading-[0.9] font-normal italic tracking-normal pt-[0.1em] pb-[0.32em] pl-[0.14em] pr-[0.12em] -mt-[0.1em] -mb-[0.32em] -ml-[0.14em] -mr-[0.12em]',
+                    accentClassName,
+                  ),
               )}
               variants={{
                 hidden: { y: '115%', rotate: 5, opacity: 0 },

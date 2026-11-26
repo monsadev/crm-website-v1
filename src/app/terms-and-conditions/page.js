@@ -1,9 +1,10 @@
 import { LegalLayout } from '@/components/sections/legal/LegalLayout';
 import { legalUpdated, termsSections } from '@/data/legal';
+import { site } from '@/config/site';
 
 export const metadata = {
   title: 'Terms and Conditions',
-  description: 'The terms that govern the use of the WsCube CRM website and service.',
+  description: `The terms that govern the use of the ${site.name} website and service.`,
   alternates: { canonical: '/terms-and-conditions' },
 };
 
